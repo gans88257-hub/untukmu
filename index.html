@@ -33,7 +33,7 @@
 </head>
 <body>
 
-<audio id="bgm" loop src="lagu.mp3"></audio>
+<audio id="bgm" loop src="musik.mp3" autoplay preload="auto"></audio>
 
 <div id="intro">
   <h1>Untuk Kamu 💌</h1>
@@ -42,7 +42,7 @@
     <div id="typingText"></div><span class="cursor"></span>
   </div>
   <button id="btnMulai" class="btn" style="max-width:420px" onclick="mulai()">Buka Pesan Suara-nya 💌</button>
-  <p class="hint">Pencet layar dulu biar ada suara ketiknya 🔊</p>
+  <p class="hint">Tunggu sebentar, lagi ngetik... 🔊</p>
 </div>
 
 <div class="page" id="p1">
@@ -51,15 +51,37 @@
   <div class="card">
     <div class="emoji">💭</div>
     <h2>1. Tentang Kita - LDR</h2>
-    <div class="fulltext">Hai kamu...
+    <div class="fulltext">Hai...
 
-Aku tau jarak kita jauh banget sekarang. Kadang kangennya tuh gak ketolong, pengen ketemu, pengen peluk, tapi cuma bisa liat dari layar HP.
+Aku bikin halaman ini bukan buat gombal, bukan buat sok romantis. Aku cuma mau cerita sedikit tentang kita. Tentang apa yang aku rasain selama ini, yang mungkin jarang aku omongin langsung ke kamu.
 
-Tapi dengerin ya, aku gak pernah nyesel kenal kamu. Justru karena jauh, aku jadi makin yakin kalau yang aku mau itu kamu.
+Dari awal kita deket, aku udah tau kita bakal LDR. Aku di tempatku, kamu di tempatmu. Jauh. Kita belum pernah ketemu langsung, belum pernah jalan bareng, belum pernah ngobrol tatap muka, belum pernah ngerasain deg-degan ketemu orangnya langsung.
 
-Aku masih bertahan, bukan karena aku gak punya pilihan lain. Tapi karena aku gak mau yang lain, maunya kamu aja.
+Kalau dipikir-pikir, aneh ya. Bisa sedekat ini sama orang yang belum pernah ketemu. Bisa kangen sama orang yang belum pernah ada di depan mata. Bisa ngerasa kehilangan cuma karena chat-nya telat dibales.
 
-Jadi tolong, jangan pernah ngerasa sendiri ya. Walaupun jauh, hati aku selalu deket sama kamu.</div>
+Tapi ya gitu, aku nyaman sama kamu. Nyaman banget. Nyaman yang bikin aku betah, bikin aku pengen cerita apa aja ke kamu. Dari hal yang penting, sampe hal yang nggak penting sama sekali, kayak aku tadi makan apa, aku tadi ngapain aja, aku tadi ketemu siapa.
+
+Kadang aku mikir, kok bisa ya aku sepeduli ini sama orang yang belum pernah aku temuin. Tapi setelah aku pikir-pikir lagi, ya karena kamu itu kamu. Cara kamu ngomong, cara kamu nanggepin aku, cara kamu dengerin aku, itu yang bikin aku nyaman.
+
+Aku nggak mau bohong, LDR itu nggak gampang. Nggak segampang yang orang bilang, tinggal chat aja, tinggal video call aja. Nggak sesimpel itu.
+
+Kadang ada rasa capek. Capek kangen tapi nggak bisa ketemu. Capek pengen ada di samping kamu pas kamu lagi butuh, pas kamu lagi sedih, pas kamu lagi capek, tapi aku cuma bisa lewat chat. Cuma bisa ngetik, semangat ya, padahal pengennya meluk langsung.
+
+Kadang juga ada rasa takut. Takut kamu bosen nunggu. Takut kamu nemu yang lebih deket, yang bisa nemenin kamu langsung, yang bisa ngajak kamu jalan kapan aja. Takut kita kalah sama jarak dan waktu. Takut semua yang udah kita bangun sejauh ini, ilang cuma karena jauh.
+
+Pikiran-pikiran kayak gitu kadang muncul sendiri, apalagi kalau malem. Kalau udah sepi, kalau udah nggak ada yang bisa diajak ngobrol, pikiran itu dateng sendiri. Dan aku nggak bisa bohong kalau kadang itu bikin aku overthinking, bikin aku nanya-nanya ke diri sendiri, aku ini kurang apa sih.
+
+Tapi kalau aku inget lagi kenapa aku bertahan, jawabannya selalu kamu. Kamu yang selalu mau dengerin aku. Kamu yang selalu ada walaupun jauh. Kamu yang bikin jarak ini berasa nggak terlalu jauh.
+
+Aku inget semua chat kita. Aku inget semua cerita kamu. Aku inget semua hal kecil yang pernah kamu ceritain. Dan itu semua yang bikin aku nggak mau nyerah.
+
+Jadi selama kamu masih mau sama aku, aku nggak akan ninggalin kamu. Aku nggak mau nyerah duluan cuma karena jarak. Aku nggak mau kalah sama jarak.
+
+Aku bakal terus di sini. Nemenin kamu dari jauh, dengerin cerita kamu, ngertiin kamu sebisa aku. Kalau kamu sedih, aku dengerin. Kalau kamu seneng, aku ikut seneng. Kalau kamu capek, aku temenin.
+
+Makasih ya, udah mau bertahan sejauh ini sama aku. Makasih udah mau jalanin ini bareng-bareng. Makasih udah mau percaya sama aku walaupun kita jauh.
+
+Aku nggak janji bisa jadi yang paling sempurna. Tapi aku janji, selama kamu masih mau, aku bakal tetep di sini. Nggak ke mana-mana.</div>
     <audio controls src="suara1.mp3" class="suara"></audio>
     <button class="btn" onclick="go(2)">Lanjut ke Halaman 2 →</button>
     <button class="btn musik" onclick="toggleMusik()" id="btnMusik1">⏸️ Matikan Musik</button>
@@ -73,15 +95,39 @@ Jadi tolong, jangan pernah ngerasa sendiri ya. Walaupun jauh, hati aku selalu de
   <div class="card">
     <div class="emoji">😮‍💨</div>
     <h2>2. Kalau Kamu Capek</h2>
-    <div class="fulltext">Aku tau kamu capek banget...
+    <div class="fulltext">Hai...
 
-Capek kerja, capek sama dunia, capek sama semua yang harus kamu tanggung sendirian.
+Aku tau belakangan ini kamu capek. Capek banget malah. Kerjaan numpuk, badan capek, pikiran juga capek. Sampai kadang kamu sendiri bingung, capeknya ini karena kerjaan, atau karena pikiran yang numpuk juga.
 
-Dengerin ya, kamu gak harus selalu kuat. Kalau capek, istirahat. Kalau mau nangis, nangis aja. Gak usah pura-pura gapapa di depan aku.
+Bangun pagi, kerja, pulang malem, terus diulang lagi besoknya. Begitu terus tiap hari. Kadang istirahat aja nggak cukup buat ngilangin capeknya. Tidur udah lama, tapi bangunnya masih ngerasa capek.
 
-Kamu udah hebat banget bisa bertahan sampai hari ini. Aku bangga sama kamu, serius.
+Aku tau rasanya. Rasanya pengen nyerah, pengen berhenti sebentar, pengen rebahan aja seharian tanpa mikirin apa-apa. Tapi keadaan nggak ngasih kita pilihan buat berhenti. Harus tetep jalan, harus tetep kerja, harus tetep kuat.
 
-Jadi kalau lagi ngerasa berat, inget ini: ada aku di sini, yang selalu doain kamu dan selalu ada buat kamu, walaupun cuma lewat suara ini.</div>
+Tapi kamu tetep jalanin. Kamu tetep bangun pagi, tetep berangkat, tetep ngerjain semuanya walaupun capek. Walaupun badan udah pengen nyerah, kamu tetep maksa diri buat bangun dan jalanin hari itu.
+
+Dan itu yang bikin aku bangga sama kamu. Beneran, aku bangga. Kamu udah hebat loh, bisa jalanin semuanya sendirian di sana. Nggak semua orang bisa sekuat kamu. Nggak semua orang bisa tetep jalan walaupun capeknya udah numpuk kayak gini.
+
+Kadang kamu ngerasa kerjaan kamu nggak dihargai ya. Udah capek-capek, udah ngerjain semuanya, tapi kayak nggak ada yang ngeliat. Kayak semua yang kamu lakuin itu biasa aja, padahal buat kamu itu berat banget.
+
+Aku ngerti kok perasaan kayak gitu. Ngerasa udah usaha keras, tapi hasilnya kayak nggak sebanding. Ngerasa udah ngasih semuanya, tapi tetep aja ngerasa kurang.
+
+Tapi dengerin aku ya. Buat aku, apa yang kamu lakuin itu nggak biasa. Kamu udah kerja keras. Kamu udah berjuang. Dan aku liat itu semua. Walaupun dari jauh, aku liat seberapa keras kamu usaha.
+
+Terus jalanin ya. Pelan-pelan aja, nggak usah buru-buru. Nggak usah maksa diri sendiri buat selalu kuat terus, buat selalu bisa semuanya. Kamu manusia, bukan robot. Kamu boleh capek. Kamu boleh ngerasa lelah.
+
+Kalau lagi capek, istirahat dulu. Nggak apa-apa kok berhenti sebentar. Istirahat itu bukan berarti nyerah. Istirahat itu biar kamu bisa jalan lagi besoknya dengan tenaga yang lebih enak.
+
+Jangan lupa makan ya. Jangan sampai karena sibuk kerja, kamu lupa makan. Jangan sering begadang kalau nggak perlu. Jaga kesehatan ya. Kerjaan bisa dicari lagi, bisa diulang lagi, tapi kesehatan kamu nggak bisa diganti.
+
+Aku tau kadang kamu ngerasa nggak ada yang peduli sama capek kamu. Semua orang cuma liat hasilnya, nggak ada yang nanya kamu capek atau nggak. Tapi aku peduli. Aku beneran peduli sama kamu.
+
+Kalau lagi ngerasa berat banget, cerita ke aku. Jangan dipendem sendiri. Jangan sok kuat terus di depan semua orang, tapi di dalamnya kamu udah pengen nangis.
+
+Kamu nggak perlu sok kuat di depan aku. Di depan aku, kamu boleh ngeluh. Kamu boleh cerita kamu capek. Kamu boleh cerita kamu udah nggak kuat. Aku nggak bakal nge-judge kamu. Aku di sini buat dengerin.
+
+Aku di sini, dukung kamu terus dari jauh. Doain kamu terus. Doain biar kerjaan kamu dilancarin, biar badan kamu dikuatin, biar pikiran kamu ditenangin.
+
+Kamu nggak sendiri. Ada aku. Pelan-pelan aja, kita jalanin bareng-bareng ya. Kalau capek, istirahat. Kalau udah enakan, jalan lagi. Gitu aja terus, pelan-pelan, sampai semuanya berasa lebih ringan.</div>
     <audio controls src="suara2.mp3" class="suara"></audio>
     <button class="btn" onclick="go(3)">Lanjut ke Halaman 3 →</button>
     <button class="btn back" onclick="go(1)">← Balik</button>
@@ -96,15 +142,41 @@ Jadi kalau lagi ngerasa berat, inget ini: ada aku di sini, yang selalu doain kam
   <div class="card">
     <div class="emoji">🫂</div>
     <h2>3. Kalau Kamu Insecure</h2>
-    <div class="fulltext">Hei, cantik...
+    <div class="fulltext">Hai...
 
-Kalau kamu lagi ngerasa gak cukup, gak cantik, gak pantas buat aku, tolong dengerin ini baik-baik.
+Aku tau, kamu sering insecure. Sering banget malah. Sering ngerasa minder, sering ngerasa kamu kurang ini, kurang itu. Sering bandingin diri kamu sama orang lain, terus ngerasa kamu kalah jauh.
 
-Buat aku, kamu itu udah lebih dari cukup. Kamu itu cantik dengan cara kamu sendiri, yang gak bisa dibandingin sama siapa pun.
+Sering ngerasa nggak cukup cantik, nggak cukup pinter, nggak cukup baik, nggak cukup menarik. Padahal itu semua cuma ada di pikiran kamu aja. Padahal orang lain nggak ngeliat kamu kayak gitu.
 
-Jangan bandingin diri kamu sama orang lain ya. Kamu berharga, kamu dicintai, dan kamu pantas bahagia.
+Aku ngerti kok perasaan kayak gitu. Pasti nggak enak. Pasti capek sendiri ngelawan pikiran sendiri. Udah coba buat nggak mikirin, tapi pikirannya dateng lagi. Udah coba buat pede, tapi tiba-tiba minder lagi.
 
-Aku sayang kamu bukan karena kamu sempurna, tapi karena kamu ya kamu. Dan itu udah lebih dari cukup buat aku.</div>
+Apalagi kalau lagi scroll sosmed. Liat orang lain cantik, liat orang lain sukses, liat orang lain hidupnya kayak enak banget. Terus kamu liat diri kamu sendiri, langsung ngerasa, kok aku gini-gini aja ya. Kok aku nggak kayak mereka ya.
+
+Aku tau pikiran kayak gitu sering banget muncul. Dan aku tau, susah buat ngilanginnya. Sekalipun orang bilang, udah jangan insecure, itu nggak langsung ilang. Tetep aja ada di kepala.
+
+Tapi dengerin aku ya. Kamu itu nggak seburuk yang kamu pikirin. Serius, nggak sama sekali. Apa yang kamu pikirin tentang diri kamu itu, jauh lebih buruk dari kenyataannya.
+
+Di mata aku, kamu udah cukup. Kamu nggak perlu jadi orang lain biar keliatan berharga. Kamu nggak harus jadi cantik kayak orang lain. Kamu nggak harus jadi pinter kayak orang lain. Kamu nggak harus jadi kayak siapa-siapa.
+
+Kamu cukup jadi kamu. Dengan semua kurang dan lebihnya kamu. Dengan semua jelek dan bagusnya kamu. Itu yang bikin kamu beda, itu yang bikin aku nyaman sama kamu. Kalau kamu jadi orang lain, justru bukan kamu lagi.
+
+Versi kamu yang sekarang aja udah cukup buat aku. Aku nggak minta kamu berubah jadi orang lain. Aku nggak minta kamu jadi lebih cantik, jadi lebih ini, jadi lebih itu. Aku suka kamu yang kayak gini. Yang apa adanya.
+
+Kamu itu punya banyak hal bagus yang mungkin kamu sendiri nggak sadar. Cara kamu ngomong, cara kamu perhatian sama orang, cara kamu peduli, cara kamu dengerin orang cerita. Itu semua hal yang nggak semua orang punya.
+
+Mungkin kamu ngerasa kamu biasa aja. Tapi buat aku, kamu nggak biasa. Buat aku, kamu beda. Dan aku nggak ngomong gini cuma buat nenangin kamu. Aku ngomong gini karena aku beneran ngerasain itu.
+
+Kalau nanti kamu insecure lagi, cerita aja ke aku. Nggak usah malu, nggak usah takut aku bakal nge-judge kamu. Nggak usah takut aku bakal ilfeel atau mikir kamu lebay. Aku di sini buat dengerin, bukan buat ngehakimin.
+
+Kalau kamu lagi ngerasa nggak cantik, bilang ke aku. Kalau kamu lagi ngerasa nggak berharga, bilang ke aku. Kalau kamu lagi ngerasa minder, bilang ke aku. Biar aku yang ingetin kamu, kalau kamu itu berharga.
+
+Kamu itu berharga. Jangan lupa itu. Sekalipun kamu lagi nggak ngerasa berharga, sekalipun kamu lagi ngerasa paling jelek, paling nggak bisa apa-apa, buat aku kamu tetep berharga.
+
+Pelan-pelan aja belajar sayang sama diri sendiri. Nggak usah langsung pede banget. Pelan-pelan aja. Mulai dari nggak bandingin diri kamu sama orang lain. Mulai dari nerima kalau kamu punya kurang, dan itu nggak apa-apa.
+
+Semua orang punya kurangnya masing-masing. Orang yang kamu liat cantik itu, juga punya insecure-nya sendiri. Orang yang kamu liat sukses itu, juga punya capeknya sendiri. Jadi kamu nggak sendiri yang ngerasain kayak gini.
+
+Dan selama kamu masih ngerasa kayak gitu, aku bakal tetep di sini. Ngigetin kamu terus kalau kamu itu cukup. Kalau kamu itu berharga. Kalau kamu itu udah baik banget jadi diri kamu sendiri.</div>
     <audio controls src="suara3.mp3" class="suara"></audio>
     <button class="btn" onclick="alert('Makasih udah dengerin sampai habis ya ❤️')">Udah Dengerin Semua ❤️</button>
     <button class="btn back" onclick="go(2)">← Balik</button>
@@ -119,39 +191,38 @@ let i = 0;
 let audioCtx = null;
 let musikNyala = true;
 const bgm = document.getElementById('bgm');
-bgm.volume = 0.5;
-document.querySelectorAll('.suara').forEach(a => {
-  a.volume = 0.5;
-});
+bgm.volume = 0.65;
+document.querySelectorAll('.suara').forEach(a => { a.volume = 0.5; });
 
-// SUARA KEYBOARD BENERAN - tak tak tak
+function cobaPutarMusik(){
+  bgm.play().catch(()=>{});
+  if(!audioCtx){
+    try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){}
+  }
+  if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+
 function bunyiKetik(){
   try{
     if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
     if(audioCtx.state === 'suspended') audioCtx.resume();
     const t = audioCtx.currentTime;
-
-    // 1. Bunyi "klik" tombol - noise pendek + filter
     const dur = 0.04 + Math.random()*0.02;
     const bufferSize = audioCtx.sampleRate * dur;
     const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
     const data = buffer.getChannelData(0);
-    for(let j=0; j<bufferSize; j++){
-      data[j] = (Math.random()*2-1) * (1 - j/bufferSize);
-    }
+    for(let j=0; j<bufferSize; j++){ data[j] = (Math.random()*2-1) * (1 - j/bufferSize); }
     const noise = audioCtx.createBufferSource();
     noise.buffer = buffer;
     const filter = audioCtx.createBiquadFilter();
     filter.type = 'bandpass';
-    filter.frequency.value = 1800 + Math.random()*2200; // tiap tombol beda-beda
+    filter.frequency.value = 1800 + Math.random()*2200;
     filter.Q.value = 1.2;
     const g1 = audioCtx.createGain();
     g1.gain.setValueAtTime(0.35, t);
     g1.gain.exponentialRampToValueAtTime(0.001, t + dur);
     noise.connect(filter); filter.connect(g1); g1.connect(audioCtx.destination);
     noise.start(t);
-
-    // 2. Bunyi "tok" bawahnya - biar kerasa kayak mekanikal
     const osc = audioCtx.createOscillator();
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(300 + Math.random()*200, t);
@@ -168,22 +239,26 @@ function ketik(){
     document.getElementById('typingText').textContent += teks.charAt(i);
     bunyiKetik();
     i++;
-    // kecepatan ketik acak biar kayak manusia, gak robot
     setTimeout(ketik, 45 + Math.random()*70);
   } else {
     document.getElementById('btnMulai').style.display = 'block';
   }
 }
-document.body.addEventListener('click', function mulaiKetik(){
-  if(i===0) ketik();
-  document.body.removeEventListener('click', mulaiKetik);
+// LANGSUNG JALAN PAS BUKA WEB - tanpa nunggu klik
+window.addEventListener('load', ()=>{
+  cobaPutarMusik();
+  setTimeout(()=>{ if(i===0) ketik(); }, 500);
 });
-setTimeout(()=>{ if(i===0) ketik(); }, 800);
+// Fallback: kalau browser nge-block, sekali sentuh langsung bunyi
+document.body.addEventListener('touchstart', cobaPutarMusik, {once:true});
+document.body.addEventListener('click', cobaPutarMusik, {once:true});
+document.body.addEventListener('touchstart', ()=>{ if(i===0) ketik(); }, {once:true});
+
 function mulai(){
   document.getElementById('intro').style.display='none';
   document.getElementById('p1').classList.add('active');
   window.scrollTo(0,0);
-  bgm.play().catch(()=>{});
+  cobaPutarMusik();
 }
 function go(n){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -193,7 +268,7 @@ function go(n){
 }
 function toggleMusik(){
   if(musikNyala){ bgm.pause(); musikNyala=false; }
-  else{ bgm.play(); musikNyala=true; bgm.volume=0.5; }
+  else{ bgm.play(); musikNyala=true; bgm.volume=0.65; }
   document.querySelectorAll('[id^="btnMusik"]').forEach(b=>{ b.textContent = musikNyala ? '⏸️ Matikan Musik' : '▶️ Nyalakan Musik'; });
 }
 </script>
