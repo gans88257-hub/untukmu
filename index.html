@@ -6,12 +6,12 @@
 <title>Untuk Kamu</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-  body{background:#fff5f7;color:#333;overflow-x:hidden}
+  body{color:#333;overflow-x:hidden;background: linear-gradient(rgba(255,245,247,0.88), rgba(255,245,247,0.92)), url('foto.jpg') no-repeat center center fixed;background-size:cover}
   .page{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center}
   .page.active{display:flex}
-  h1{font-size:32px;color:#ff5e8a;margin-bottom:10px}
+  h1{font-size:32px;color:#ff5e8a;margin-bottom:10px;text-shadow:0 1px 10px rgba(255,255,255,.8)}
   p.sub{color:#888;font-size:15px;margin-bottom:25px}
-  .card{background:white;width:100%;max-width:420px;border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(255,94,138,.15)}
+  .card{background:rgba(255,255,255,.93);width:100%;max-width:420px;border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(255,94,138,.2)}
   .emoji{font-size:50px;margin-bottom:15px}
   h2{font-size:22px;margin-bottom:12px;color:#ff5e8a}
   .fulltext{font-size:14px;line-height:1.8;color:#555;margin-bottom:18px;text-align:left;background:#fff5f7;padding:16px;border-radius:14px;white-space:pre-wrap}
@@ -22,8 +22,8 @@
   .dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
   .dot{width:8px;height:8px;border-radius:50%;background:#ffd1de}
   .dot.on{background:#ff5e8a;width:22px;border-radius:20px}
-  #intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center;background:#fff5f7}
-  .chatbox{background:white;max-width:420px;width:100%;border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(255,94,138,.15);text-align:left;min-height:140px}
+  #intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center;background: linear-gradient(rgba(255,245,247,0.88), rgba(255,245,247,0.92)), url('foto.jpg') no-repeat center center fixed;background-size:cover}
+  .chatbox{background:rgba(255,255,255,.93);max-width:420px;width:100%;border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(255,94,138,.2);text-align:left;min-height:140px}
   #typingText{font-size:18px;line-height:1.7;white-space:pre-wrap}
   .cursor{display:inline-block;width:2px;height:20px;background:#ff5e8a;vertical-align:middle;animation:blink .7s infinite}
   @keyframes blink{50%{opacity:0}}
@@ -193,15 +193,11 @@ let musikNyala = true;
 const bgm = document.getElementById('bgm');
 bgm.volume = 0.65;
 document.querySelectorAll('.suara').forEach(a => { a.volume = 0.5; });
-
 function cobaPutarMusik(){
   bgm.play().catch(()=>{});
-  if(!audioCtx){
-    try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){}
-  }
+  if(!audioCtx){ try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
   if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
 }
-
 function bunyiKetik(){
   try{
     if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
@@ -244,16 +240,13 @@ function ketik(){
     document.getElementById('btnMulai').style.display = 'block';
   }
 }
-// LANGSUNG JALAN PAS BUKA WEB - tanpa nunggu klik
 window.addEventListener('load', ()=>{
   cobaPutarMusik();
   setTimeout(()=>{ if(i===0) ketik(); }, 500);
 });
-// Fallback: kalau browser nge-block, sekali sentuh langsung bunyi
 document.body.addEventListener('touchstart', cobaPutarMusik, {once:true});
 document.body.addEventListener('click', cobaPutarMusik, {once:true});
 document.body.addEventListener('touchstart', ()=>{ if(i===0) ketik(); }, {once:true});
-
 function mulai(){
   document.getElementById('intro').style.display='none';
   document.getElementById('p1').classList.add('active');
