@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#fff5f7;color:#333;overflow-x:hidden}
+.page{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center}
+.page.active{display:flex}
+h1{font-size:32px;color:#ff5e8a;margin-bottom:10px}
+p.sub{color:#888;font-size:15px;margin-bottom:25px}
+.card{background:white;width:100%;max-width:420px;border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(255,94,138,.15)}
+.emoji{font-size:50px;margin-bottom:15px}
+h2{font-size:22px;margin-bottom:10px;color:#ff5e8a}
+p.desc{font-size:14px;line-height:1.6;color:#666;margin-bottom:20px}
+audio{width:100%;margin-bottom:15px}
+.btn{background:#ff5e8a;color:white;border:none;padding:13px 20px;border-radius:50px;font-size:15px;font-weight:bold;width:100%;cursor:pointer}
+.btn.back{background:#ffe3ec;color:#ff5e8a;margin-top:10px}
+.btn.musik{background:white;color:#ff5e8a;border:1px solid #ffd1de;margin-top:10px;font-size:13px;padding:10px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.dot{width:8px;height:8px;border-radius:50%;background:#ffd1de}
+.dot.on{background:#ff5e8a;width:22px;border-radius:20px}
+#intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center;background:#fff5f7}
+.chatbox{background:white;max-width:420px;width:100%;border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(255,94,138,.15);text-align:left;min-height:140px}
+#typingText{font-size:18px;line-height:1.7;white-space:pre-wrap}
+.cursor{display:inline-block;width:2px;height:20px;background:#ff5e8a;vertical-align:middle;animation:blink .7s infinite}
+@keyframes blink{50%{opacity:0}}
+#btnMulai{display:none;margin-top:20px}
+.hint{font-size:13px;color:#aaa;margin-top:15px}
+</style>
+</head>
+<body>
+<audio id="bgm" loop src="musik.mp3"></audio>
+<div id="intro">
+<h1>Untuk Kamu 💌</h1>
+<p class="sub">Ada pesan masuk...</p>
+<div class="chatbox"><div id="typingText"></div><span class="cursor"></span></div>
+<button id="btnMulai" class="btn" style="max-width:420px" onclick="mulai()">Buka Pesan Suara-nya 💌</button>
+<p class="hint">Pencet layar dulu biar ada suara ketiknya 🔊</p>
+</div>
+<div class="page" id="p1">
+<h1>Untuk Kamu 💌</h1>
+<p class="sub">Ada 3 hal yang mau aku sampein...</p>
+<div class="card">
+<div class="emoji">💭</div>
+<h2>1. Tentang Kita - LDR</h2>
+<p class="desc">Tentang jarak, tentang kangen, tentang kenapa aku masih bertahan. Pencet play, dengerin sampai habis ya.</p>
+<audio controls src="suara1.mp3" onplay="kecilinMusik()" onpause="gedeinMusik()"></audio>
+<button class="btn" onclick="go(2)">Lanjut ke Halaman 2 →</button>
+<button class="btn musik" onclick="toggleMusik()" id="btnMusik1">⏸️ Matikan Musik</button>
+</div>
+<div class="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+</div>
+<div class="page" id="p2">
+<h1>Untuk Kamu 💌</h1>
+<p class="sub">Halaman 2 dari 3</p>
+<div class="card">
+<div class="emoji">😮‍💨</div>
+<h2>2. Kalau Kamu Capek</h2>
+<p class="desc">Aku tau kamu capek kerja terus. Ini buat kamu kalau lagi ngerasa berat banget.</p>
+<audio controls src="suara2.mp3" onplay="kecilinMusik()" onpause="gedeinMusik()"></audio>
+<button class="btn" onclick="go(3)">Lanjut ke Halaman 3 →</button>
+<button class="btn back" onclick="go(1)">← Balik</button>
+<button class="btn musik" onclick="toggleMusik()" id="btnMusik2">⏸️ Matikan Musik</button>
+</div>
+<div class="dots"><div class="dot"></div><div class="dot on"></div><div class="dot"></div></div>
+</div>
+<div class="page" id="p3">
+<h1>Untuk Kamu 💌</h1>
+<p class="sub">Halaman terakhir...</p>
+<div class="card">
+<div class="emoji">🫂</div>
+<h2>3. Kalau Kamu Insecure</h2>
+<p class="desc">Kalau lagi ngerasa nggak cukup, dengerin ini ya. Kamu berharga, serius.</p>
+<audio controls src="suara3.mp3" onplay="kecilinMusik()" onpause="gedeinMusik()"></audio>
+<button class="btn" onclick="alert('Makasih udah dengerin sampai habis ya ❤️')">Udah Dengerin Semua ❤️</button>
+<button class="btn back" onclick="go(2)">← Balik</button>
+<button class="btn musik" onclick="toggleMusik()" id="btnMusik3">⏸️ Matikan Musik</button>
+</div>
+<div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot on"></div></div>
+</div>
+<script>
+const teks = "Hai kamu, gimana hari ini pasti cape banget ya sama dunia nya kamu, sama kerjaan nya kamu, kamu tetep semangat ya di sana cantik 🥰🥰😊";
+let i = 0;
+let audioCtx = null;
+let musikNyala = true;
+const bgm = document.getElementById('bgm');
+bgm.volume = 0.15;
+function bunyiKetik(){
+try{
+if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+let o = audioCtx.createOscillator();
+let g = audioCtx.createGain();
+o.type = 'square';
+o.frequency.value = 1200 + Math.random()*800;
+g.gain.value = 0.03;
+o.connect(g); g.connect(audioCtx.destination);
+o.start(); o.stop(audioCtx.currentTime + 0.03);
+}catch(e){}
+}
+function ketik(){
+if(i < teks.length){
+document.getElementById('typingText').textContent += teks.charAt(i);
+bunyiKetik();
+i++;
+setTimeout(ketik, 55);
+} else {
+document.getElementById('btnMulai').style.display = 'block';
+}
+}
+document.body.addEventListener('click', function mulaiKetik(){
+if(i===0) ketik();
+document.body.removeEventListener('click', mulaiKetik);
+});
+setTimeout(()=>{ if(i===0) ketik(); }, 800);
+function mulai(){
+document.getElementById('intro').style.display='none';
+document.getElementById('p1').classList.add('active');
+window.scrollTo(0,0);
+bgm.play().catch(()=>{});
+}
+function go(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('p'+n).classList.add('active');
+window.scrollTo(0,0);
+document.querySelectorAll('audio:not(#bgm)').forEach(a=>a.pause());
+gedeinMusik();
+}
+function kecilinMusik(){ bgm.volume = 0.05; }
+function gedeinMusik(){ if(musikNyala) bgm.volume = 0.15; }
+function toggleMusik(){
+if(musikNyala){ bgm.pause(); musikNyala=false; }
+else{ bgm.play(); musikNyala=true; bgm.volume=0.15; }
+document.querySelectorAll('[id^="btnMusik"]').forEach(b=>{ b.textContent = musikNyala ? '⏸️ Matikan Musik' : '▶️ Nyalakan Musik'; });
+}
+</script>
+</body>
+</html>
