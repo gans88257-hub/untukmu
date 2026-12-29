@@ -6,12 +6,12 @@
 <title>Untuk Kamu</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-  body{color:#333;overflow-x:hidden;background: linear-gradient(rgba(255,245,247,0.88), rgba(255,245,247,0.92)), url('foto.jpg') no-repeat center center fixed;background-size:cover}
+  body{color:#333;overflow-x:hidden;background: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.25)), url('foto.jpg') no-repeat center center fixed;background-size:cover}
   .page{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center}
   .page.active{display:flex}
-  h1{font-size:32px;color:#ff5e8a;margin-bottom:10px;text-shadow:0 1px 10px rgba(255,255,255,.8)}
-  p.sub{color:#888;font-size:15px;margin-bottom:25px}
-  .card{background:rgba(255,255,255,.93);width:100%;max-width:420px;border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(255,94,138,.2)}
+  h1{font-size:32px;color:#fff;margin-bottom:10px;text-shadow:0 2px 15px rgba(0,0,0,.6)}
+  p.sub{color:#fff;font-size:15px;margin-bottom:25px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .card{background:rgba(255,255,255,.95);width:100%;max-width:420px;border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
   .emoji{font-size:50px;margin-bottom:15px}
   h2{font-size:22px;margin-bottom:12px;color:#ff5e8a}
   .fulltext{font-size:14px;line-height:1.8;color:#555;margin-bottom:18px;text-align:left;background:#fff5f7;padding:16px;border-radius:14px;white-space:pre-wrap}
@@ -20,15 +20,15 @@
   .btn.back{background:#ffe3ec;color:#ff5e8a;margin-top:10px}
   .btn.musik{background:white;color:#ff5e8a;border:1px solid #ffd1de;margin-top:10px;font-size:13px;padding:10px}
   .dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
-  .dot{width:8px;height:8px;border-radius:50%;background:#ffd1de}
+  .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.7)}
   .dot.on{background:#ff5e8a;width:22px;border-radius:20px}
-  #intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center;background: linear-gradient(rgba(255,245,247,0.88), rgba(255,245,247,0.92)), url('foto.jpg') no-repeat center center fixed;background-size:cover}
-  .chatbox{background:rgba(255,255,255,.93);max-width:420px;width:100%;border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(255,94,138,.2);text-align:left;min-height:140px}
+  #intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center;background: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.25)), url('foto.jpg') no-repeat center center fixed;background-size:cover}
+  .chatbox{background:rgba(255,255,255,.95);max-width:420px;width:100%;border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:left;min-height:140px}
   #typingText{font-size:18px;line-height:1.7;white-space:pre-wrap}
   .cursor{display:inline-block;width:2px;height:20px;background:#ff5e8a;vertical-align:middle;animation:blink .7s infinite}
   @keyframes blink{50%{opacity:0}}
   #btnMulai{display:none;margin-top:20px}
-  .hint{font-size:13px;color:#aaa;margin-top:15px}
+  .hint{font-size:13px;color:#fff;margin-top:15px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
